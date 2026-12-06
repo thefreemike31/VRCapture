@@ -56,7 +56,7 @@ Exit the game or use **Stop recording** to save, including while paused. Pause d
 
 ## Presenter notes
 
-Before launching the game, open **Settings > Presenter notes...**, enter your talking points and enable the notes sheet. Choose its wrist, size and position. Supported Touch controllers can tap the physical thumb rest to show/hide and hold for half a second to turn a page. Head-aimed navigation is available too. OpenXR keeps notes out of recordings; SteamVR/OpenVR mirror capture can include them. See [the presenter guide](presenter-notes.md).
+Open **Presenter...** above the preview to edit your script and cue a page. Enabled wrist panels and the haptics overlay appear in the desktop interface before recording. Raise your presenter wrist to read or enable optional Touch double-tap visibility. Turn pages with head aim or point and click on supported OpenXR controllers. OpenXR keeps notes out of recordings. The SteamVR compositor mirror can include them. See the [presenter guide](presenter-notes.md).
 
 ## Framing and quality
 

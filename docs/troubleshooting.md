@@ -8,11 +8,17 @@ Check the status message. OpenXR capture supports D3D11, D3D12, OpenGL and Vulka
 
 Beta.6 fixes an architecture-specific compatibility issue: a mod disabling an incompatible 64-bit capture layer could previously disable the 32-bit layer too. Update both `layers` folders, including their JSON manifests, and restart the game. Mod authors can disable them independently with `DISABLE_VRCAPTURE_X86` and `DISABLE_VRCAPTURE_X64`; the old shared `DISABLE_VRCAPTURE` name is no longer used. This addresses the reported disable-switch collision; an individual mod may still have other compatibility issues.
 
+## The wrist recording shortcut or live view does not respond
+
+Check **Settings > Quick Record**. On supported OpenXR Touch controllers, hold both grips, left X and right B for 0.8 seconds. Release all four between holds. For the native SteamVR compositor source, use the wrist panel buttons. The stop beep means capture ended, and the MP4 may still be saving.
+
+If an app is marked **[Minimized]** in the presenter picker, selecting it restores it without activating it. Leave a selected window open behind the game. A hidden window or an app that suspends its rendering can stop providing frames. See [presenter notes and live view](presenter-notes.md).
+
 ## Missing Vulkan wrist panel or presenter notes
 
 Update the entire latest ZIP, including both `layers` folders and `input`, then restart the recorder and game. Choose Auto or OpenXR and enable the wrist panel in Settings. Keep your usual runtime. Vulkan needs version 1.1+ and Windows external texture/fence sharing on the same GPU; unsupported devices are reported in the desktop status/layer log.
 
-For presenter notes, enable them before launching the game and check the selected wrist. The sheet starts hidden in thumb-rest mode: tap and release the physical rest beside the Touch face buttons. Lift once after startup or tracking/focus loss. Restart an already-running OpenXR game after enabling thumb control. If the runtime/controller does not supply the sensor, uncheck thumb-rest mode and use raise-and-look navigation. See [presenter notes](presenter-notes.md).
+For presenter notes, enable them and check the selected wrist. The sheet starts hidden in thumb-rest mode: double-tap and release the physical rest beside the Touch face buttons. Lift once after startup or tracking/focus loss. After installing a new layer build, restart the game once to load it. If the runtime/controller does not supply the sensor, uncheck thumb-rest mode and use raise-and-look navigation. See [presenter notes](presenter-notes.md).
 
 ## Encoder unavailable or the demo fails
 

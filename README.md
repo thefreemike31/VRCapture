@@ -6,13 +6,13 @@ Arm on your desktop, put on your headset, and launch your game. VRCapture record
 
 ![VRCapture desktop interface](images/recorder.jpg)
 
-**0.1.0-beta.9 · Windows x64 · Closed source**
+**0.1.0-beta.10 · Windows x64 · Closed source**
 
-**New in beta.9:** **headless OpenXR recording** for agents and automation, persistent sessions that change the next clip's resolution without restarting or manually rearming, and a **resizable borderless preview** with Windowed / F10. See [headless setup and commands](docs/headless.md) and [preview controls](docs/quick-start.md#fullscreen-live-preview).
+**New in beta.10** — Pick a window or display from the recording wrist while the game is running. See enabled overlays in the desktop preview before recording. Jump to a page in a longer presenter script, point and click at supported wrist controls, or use one Quick Record shortcut to start and stop. Short high and low beeps confirm the take boundaries.
 
-Flat panel recording also handles menu panels explicitly marked by a compatible mod, even when the game submits a 3D scene alongside them. This requires support in the mod; ordinary gameplay HUDs and headset composition are unchanged.
+Audio devices stay open from the armed check into the take when healthy. If a microphone is unavailable, choose another device or Off on the wrist and arm again. See the [presenter guide](docs/presenter-notes.md) and [audio guide](docs/audio-and-editing.md).
 
-[Download the beta](https://github.com/thefreemike31/VRCapture/releases) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
+[Download beta.10](https://github.com/thefreemike31/VRCapture/releases/tag/v0.1.0-beta.10) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## What you can do
 
@@ -23,17 +23,13 @@ Flat panel recording also handles menu panels explicitly marked by a compatible 
 - Pause and resume from the desktop or wrist panel, keeping one video file with paused picture and sound excluded.
 - Open a resizable borderless preview with **Windowed / F10**, or use **Fullscreen / F11**. Drag the picture to move, drag edges to resize, and use **Escape** to return. Preview sizing leaves the recording unchanged.
 - Let an agent record OpenXR clips without a window or audible cues. Keep one recorder process running between clips and switch the next take between half-native, native or preset resolutions.
-- See the selected microphone on a wrist panel and change it before or during recording. Use head aiming and dwell controls to arm, pause, resume, stop and confirm.
-- Read multi-page talking points on another wrist, with Touch thumb-rest tap/hold controls or head-aimed navigation. OpenXR notes stay out of your recording.
+- See the selected microphone on a wrist panel and change it before or during recording. Use head aiming or supported OpenXR controller pointing to operate the controls.
+- Read multi-page talking points on another wrist, with a live desktop preview, direct page cueing and optional Touch double-tap visibility. OpenXR notes stay out of your recording.
 - See desktop/wrist warnings during recording, hear setup and post-capture failure alarms, and recover saved components after an interruption.
 
 ## Your first take
 
-**Also included from beta.5 — pause/resume, remembered camera settings and further performance improvements:** Skip a break or an unwanted section with **Pause**, then **Resume** into the same MP4. Smoothing and edge margin survive restart and upgrades that retain your settings file. OpenGL capture avoids a redundant image copy, and desktop preview presentation runs independently of recording, including during window resizing. Resolution, bitrate and audio-track choices stay the same.
-
-Beta.9 automated checks cover 32-bit and 64-bit D3D11 sources, including resolution changes across clips in one headless recorder session. Preview tests checked unchanged recording pixels and a 4K60 AV1 take while resizing and delaying presentation. These are automated checks, not headset-performance claims.
-
-The earlier beta.8 owner test completed roughly 55 minutes of Fallout: New Vegas VR using a modified OpenXR/Vulkan build through VDXR, recording at 4K60 AV1 and stopping from the wrist panel. The owner reported that it worked perfectly. Its reports show no encoder queue drops or audio faults, with two missed output slots and some repeated source images. This validates that reported setup; other games, engines, drivers and runtimes still need testing.
+Beta.10 was checked with 32-bit and 64-bit OpenXR test sources and the packaged demo. Window capture was exercised with a covered desktop window and a Chromium app. Windows audio tests checked Virtual Desktop endpoints and both confirmation tones. Make a short take on your own headset and check the separate audio tracks before a longer recording.
 
 To update, close your game and VRCapture, then extract the complete ZIP over your existing installation. Keep your `capture-settings.ini`, `presenter-notes.txt` and recordings; the ZIP contains none of them. If you move to a new folder, follow the relocation steps in the [quick-start guide](docs/quick-start.md).
 
