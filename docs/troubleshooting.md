@@ -34,9 +34,19 @@ For a useful comparison, play the same short section with the recorder fully clo
 
 After exiting normally, preserve the reports beside the MP4 and the OpenXR layer logs under `%LOCALAPPDATA%/VRCapture`. Reports include missed recording output slots, queue drops, encoder pool occupancy and bounded CPU timing history. CPU timings do not measure GPU execution or headset delivery. Check reports for private paths and device names before sharing.
 
+## My voice is there but the game is silent
+
+Beta.11 fixes a timing bug that could drop game sound even when the correct playback device was selected. It could happen after waiting on a quiet output while armed, including with Virtual Desktop Audio. Update the entire package and keep your usual VR runtime.
+
+1. If you used Editing mode, listen to **1 Mix** and **3 Game**. Track 2 contains only your microphone.
+2. In the `.mp4.capture.txt` file beside the video, check **Game audio device**. If the game played through another device, select that device under **Game output** and make a short new take. The recorder stays on one output throughout each take.
+3. If the device matches and game sound is still missing, keep the matching `.mp4.capture.txt` and `.mp4.txt` files. Include the version in `BUILD.txt`, the game and whether audio was already playing when you armed. Check for private paths and device names before sharing. The video itself is usually unnecessary.
+
 ## Voice missing, quiet or doubled
 
 Select the microphone for your current connection and confirm its armed meter responds when you speak. A Virtual Desktop microphone may still be listed while using Steam Link; its presence does not prove it is carrying your voice. Check routing and listen to a short take. Lower game volume if it masks speech. When editing separate streams, mute Mix. See [audio and editing](audio-and-editing.md).
+
+If a mic disconnects, VRCapture retries that same input for up to eight seconds. Four short beeps mean recording stopped because the mic stayed unavailable. Let the take finish saving, then reconnect the mic or select another input on the wrist. A muted transmitter can still send silent samples, so check the level when you speak.
 
 ## Pause or camera settings seem missing
 

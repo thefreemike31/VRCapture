@@ -18,7 +18,9 @@ Head aiming works on both OpenXR and the native SteamVR source. Hold the dot on 
 
 You can select the microphone before arming or during a recording. During a take, VRCapture keeps the current microphone until the replacement is delivering audio; a failed switch keeps the previous mic and shows a notice. The game-audio device and recording continue unchanged. A device handoff may have a brief microphone gap. The selected microphone is saved for the next take.
 
-If the selected mic is unavailable, look at **Select microphone** on the wrist panel, choose an available input or **Off**, then hold on **Use microphone**. The alarm clears and the panel returns to **Ready** after the choice is confirmed. Use **Arm recording** when you want to start a take. If the mic fails during a recording, let the current take finish saving before choosing a replacement.
+If the selected mic is unavailable, look at **Select microphone** on the wrist panel, choose an available input or **Off**, then hold on **Use microphone**. Speak while the recorder checks the replacement. The panel returns to **Ready** after the choice is confirmed. Use **Arm recording** when you want to start a take.
+
+During a take, **Mic lost** means VRCapture is trying to reopen the same input. Video and game sound continue for up to eight seconds while it retries. If it reconnects, check the level. If the mic stays unavailable, capture stops and four short beeps sound. Let the take finish saving before choosing a replacement. An **Audio clipped** warning means you should lower the affected volume.
 
 The aiming dot now refreshes about 60 times per second while aimed at the panel, while text and meters retain their lighter refresh rate. With VRCapture open and the wrist panel enabled, **Arm recording** also works from inside an already-running supported game; capture begins after preparation completes.
 

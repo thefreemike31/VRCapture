@@ -50,6 +50,8 @@ Use `--headless` for unattended OpenXR capture without a recorder window, previe
 
 Recording starts when the game supplies supported VR images. Desktop launchers and splash screens before VR initialization are not captured. A preview is not proof that a take is recording: check the recording status and saved-time counter.
 
+You can leave VRCapture armed through a quiet launch. Beta.11 corrects game audio timing when playback resumes. If the microphone disconnects, the recorder retries that same input for up to eight seconds. Check the mic level when it reconnects. Four short beeps mean the mic stayed unavailable and the take stopped. Wait for saving to finish before rearming.
+
 During a take, use **Pause** on the desktop or [wrist panel](wrist-panel.md) to leave an unwanted section out. **Resume** continues the same MP4, excluding the paused picture and sound from every audio track. The recording timer freezes while the preview and input meters stay live. Recording quality settings remain unchanged.
 
 Exit the game or use **Stop recording** to save, including while paused. Pause does not keep a take open after the game exits. Wait for saving to complete before closing the recorder. Open **Recordings** and inspect picture, voice, game sound, menus and duration. Repeat this short check when changing hardware, runtime or codec.

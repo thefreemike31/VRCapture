@@ -121,6 +121,7 @@ Clip result JSON is atomically updated at transitions and approximately once per
 
 - **Waiting forever or timing out:** confirm the source is OpenXR, its capture layer is enabled, it was launched after setup, and recorder/game use the same GPU. The source must actually submit frames. Headless does not capture the Windows desktop.
 - **No audio:** audio defaults to Off. Select `--game-audio auto` and/or a microphone explicitly. GUI preferences do not apply.
+- **Microphone interrupted.** The recorder retries the selected input for up to eight seconds while video and game audio continue. If the input stays unavailable the clip fails. Check the result JSON and the `.mp4.txt` report for approximate gap times. Headless sessions have no audible alert.
 - **No result file:** invalid arguments or inability to reserve that path can fail before JSON exists. Inspect redirected stderr and the process exit code.
 - **Output already exists:** use a new MP4/result path. Existing recordings and protected sidecars are preserved.
 - **Command accepted but video not ready:** wait for final clip results and ready/stopped state. Do not treat an acknowledgement as completion.

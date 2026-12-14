@@ -6,13 +6,13 @@ Arm on your desktop, put on your headset, and launch your game. VRCapture record
 
 ![VRCapture desktop interface](images/recorder.jpg)
 
-**0.1.0-beta.10 · Windows x64 · Closed source**
+**0.1.0-beta.11 · Windows x64 · Closed source**
 
-**New in beta.10** — Pick a window or display from the recording wrist while the game is running. See enabled overlays in the desktop preview before recording. Jump to a page in a longer presenter script, point and click at supported wrist controls, or use one Quick Record shortcut to start and stop. Short high and low beeps confirm the take boundaries.
+**New in beta.11** — Fixed a timing bug that could leave you with commentary and no game sound after a quiet wait between arming and launching a game. This could happen even with the right output selected, including Virtual Desktop Audio. Keep your usual runtime and audio devices.
 
-Audio devices stay open from the armed check into the take when healthy. If a microphone is unavailable, choose another device or Off on the wrist and arm again. See the [presenter guide](docs/presenter-notes.md) and [audio guide](docs/audio-and-editing.md).
+If a microphone briefly disconnects, VRCapture tries the same input for up to eight seconds while video and game sound continue. The desktop and wrist show reconnect and clipping warnings. The [audio guide](docs/audio-and-editing.md) explains how to find a gap in a take and what four short beeps mean.
 
-[Download beta.10](https://github.com/thefreemike31/VRCapture/releases/tag/v0.1.0-beta.10) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
+[Download beta.11](https://github.com/thefreemike31/VRCapture/releases/tag/v0.1.0-beta.11) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## What you can do
 
@@ -29,7 +29,7 @@ Audio devices stay open from the armed check into the take when healthy. If a mi
 
 ## Your first take
 
-Beta.10 was checked with 32-bit and 64-bit OpenXR test sources and the packaged demo. Window capture was exercised with a covered desktop window and a Chromium app. Windows audio tests checked Virtual Desktop endpoints and both confirmation tones. Make a short take on your own headset and check the separate audio tracks before a longer recording.
+The bundled demo uses generated sound. For a quick check of your own setup, record a short take with speech and game sound, then play the saved MP4. In Editing mode, listen to **Mix** first. The second track contains only your microphone.
 
 To update, close your game and VRCapture, then extract the complete ZIP over your existing installation. Keep your `capture-settings.ini`, `presenter-notes.txt` and recordings; the ZIP contains none of them. If you move to a new folder, follow the relocation steps in the [quick-start guide](docs/quick-start.md).
 
@@ -49,7 +49,7 @@ Headless mode currently captures OpenXR only. It does not provide SteamVR/OpenVR
 
 OpenXR capture supports D3D11, D3D12, OpenGL and Vulkan, including wrist controls and presenter notes. It captures 8-bit SDR RGBA/BGRA game images; HDR/10-bit/float capture and native Oculus SDK capture are not implemented. OpenGL needs compatible `WGL_NV_DX_interop2` support. Vulkan needs Vulkan 1.1+ with Windows external texture/fence sharing on the same GPU. SteamVR capture uses its compositor mirror and has different framing/overlay limits. Standalone Quest games and Quest/Virtual Desktop system UI are outside this PC capture path.
 
-This beta has been used for real gameplay recordings, but hardware, games and runtimes vary. Test your own setup. Recovery can preserve media already saved; it cannot reconstruct unsaved footage or guarantee against recording loss. Check desktop/wrist warnings promptly; alerts stay silent while recording to keep them out of your audio. The app is currently unsigned.
+Hardware, games and runtimes vary. Recovery can preserve media already saved. It cannot reconstruct unsaved footage or missing sound. Check desktop and wrist warnings promptly. Alerts stay silent while recording to keep them out of your audio. The app is currently unsigned.
 
 ## Downloads, feedback and source
 
