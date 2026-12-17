@@ -100,7 +100,7 @@ Use Shutdown for normal session completion. An optional startup `--stop-file` pr
 | `--smoothing`, `--margin` | 0–100 (default 25), 0–30 (default 4); Fill only |
 | `--mic` | `off` (default), `default`, or endpoint ID |
 | `--game-audio` | `off` (default), `default`, `auto`, or endpoint ID |
-| `--audio-mode` | `mixed` (default), `editing` for Mix / Microphone / Game tracks |
+| `--audio-mode` | `mixed` (default), `editing` for separate Microphone and Game tracks |
 | `--mic-volume`, `--game-volume` | Integer 0–200%; default 100 and 65 |
 | `--list-audio` | Print microphone/playback endpoint IDs as JSON and exit |
 | `--help` | Print command help and exit |

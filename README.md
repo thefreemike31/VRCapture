@@ -6,20 +6,22 @@ Arm on your desktop, put on your headset, and launch your game. VRCapture record
 
 ![VRCapture desktop interface](images/recorder.jpg)
 
-**0.1.0-beta.11 · Windows x64 · Closed source**
+**0.1.0-beta.12 · Windows x64 · Closed source**
 
-**New in beta.11** — Fixed a timing bug that could leave you with commentary and no game sound after a quiet wait between arming and launching a game. This could happen even with the right output selected, including Virtual Desktop Audio. Keep your usual runtime and audio devices.
+**New in beta.12** · Choose **VR** or **Desktop** at the top of the recorder. VR stays selected at launch. For a [desktop tutorial](docs/quick-start.md#record-a-desktop-tutorial), pick a window or display and click **Record desktop**. Your VR video settings stay separate.
+
+**Editing now saves two audio tracks.** Track 1 is Microphone and track 2 is Game (PC audio in Desktop mode). Choose **Mixed** for one track with both inputs. Existing recordings stay unchanged.
 
 If a microphone briefly disconnects, VRCapture tries the same input for up to eight seconds while video and game sound continue. The desktop and wrist show reconnect and clipping warnings. The [audio guide](docs/audio-and-editing.md) explains how to find a gap in a take and what four short beeps mean.
 
-[Download beta.11](https://github.com/thefreemike31/VRCapture/releases/tag/v0.1.0-beta.11) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
+[Download beta.12](https://github.com/thefreemike31/VRCapture/releases/tag/v0.1.0-beta.12) · [Start here](docs/quick-start.md) · [Audio & editing](docs/audio-and-editing.md) · [Wrist controls](docs/wrist-panel.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## What you can do
 
 - Record at 1080p, 1440p, 4K or 2560×1080 ultrawide, targeting 60 fps, with H.264, HEVC or AV1 hardware encoding where supported by your GPU.
 - Choose **Full view (keep hands visible)** to retain the complete submitted eye image with bars where needed, or **Fill** for a widescreen crop. Quest 3 and Native source always use Full view.
 - Capture 32-bit and 64-bit OpenXR games using D3D11/D3D12/OpenGL/Vulkan, or use the SteamVR compositor source.
-- Adjust microphone and game volume independently. Save a mixed track plus separate microphone and game tracks for editing.
+- Adjust microphone and game volume independently. Choose one mixed track or two separate tracks for editing.
 - Pause and resume from the desktop or wrist panel, keeping one video file with paused picture and sound excluded.
 - Open a resizable borderless preview with **Windowed / F10**, or use **Fullscreen / F11**. Drag the picture to move, drag edges to resize, and use **Escape** to return. Preview sizing leaves the recording unchanged.
 - Let an agent record OpenXR clips without a window or audible cues. Keep one recorder process running between clips and switch the next take between half-native, native or preset resolutions.
@@ -27,9 +29,9 @@ If a microphone briefly disconnects, VRCapture tries the same input for up to ei
 - Read multi-page talking points on another wrist, with a live desktop preview, direct page cueing and optional Touch double-tap visibility. OpenXR notes stay out of your recording.
 - See desktop/wrist warnings during recording, hear setup and post-capture failure alarms, and recover saved components after an interruption.
 
-## Your first take
+## Your first VR take
 
-The bundled demo uses generated sound. For a quick check of your own setup, record a short take with speech and game sound, then play the saved MP4. In Editing mode, listen to **Mix** first. The second track contains only your microphone.
+The bundled demo uses generated sound. For a quick check of your own setup, record a short take with speech and game sound, then play the saved MP4. In Editing mode, check **1 Microphone** and **2 Game** separately.
 
 To update, close your game and VRCapture, then extract the complete ZIP over your existing installation. Keep your `capture-settings.ini`, `presenter-notes.txt` and recordings; the ZIP contains none of them. If you move to a new folder, follow the relocation steps in the [quick-start guide](docs/quick-start.md).
 
@@ -43,7 +45,7 @@ Auto prefers the OpenXR capture path for supported games such as F.E.A.R. VR, in
 
 ## Compatibility and beta limits
 
-Requires Windows 10/11 x64, a working PCVR setup, Windows Media Foundation and a compatible hardware encoder. Windows N editions may need the Media Feature Pack. The recorder and game must use the same GPU. No separate OBS, FFmpeg or C++ runtime installation is needed. The optional `headless-client.py` helper needs Python 3; agents can also use the file-command interface without Python.
+Requires Windows 10/11 x64, Windows Media Foundation and a compatible hardware encoder. VR capture requires a working PCVR setup. Desktop capture uses Windows Graphics Capture and works without a headset. Windows N editions may need the Media Feature Pack. The recorder and game must use the same GPU. No separate OBS, FFmpeg or C++ runtime installation is needed. The optional `headless-client.py` helper needs Python 3; agents can also use the file-command interface without Python.
 
 Headless mode currently captures OpenXR only. It does not provide SteamVR/OpenVR compositor capture, pause/resume, wrist controls or presenter notes. It needs a normal Windows user session; Windows service/session-0 operation is not validated. Audio defaults to Off and must be selected explicitly. Headless mode does not register capture layers or switch your runtime.
 

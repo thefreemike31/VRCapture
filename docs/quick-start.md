@@ -6,6 +6,17 @@ Extract the entire release ZIP into a permanent, writable folder. Open `VRCaptur
 
 Before playing, close other copies and run **Test recording.cmd**. It creates ten seconds of generated video and audio in a new `diagnostics` folder. A PASS checks encoding and saving on your computer, not headset capture or microphone routing. Play the saved demo.
 
+## Record a desktop tutorial
+
+1. Choose **Desktop** next to **VR** at the top. The selected mode lights up. Pick a window or an entire display. Check the preview before you start. A window can stay behind other apps, but closing, hiding or minimizing that window ends the take. Use a display for switching apps or showing separate dialogs. Notifications can appear in the recording.
+2. Choose **Show cursor** or **Hide cursor**. Check your microphone and **PC audio**. Automatic uses the Windows default playback device. All sound on the chosen device can be recorded, even when you pick a single window.
+3. Choose **Mixed** for immediate playback or **Editing** for microphone and PC audio on two tracks. Click **Record desktop**. When shown, **Ctrl+Alt+F9** starts and stops even with the recorder minimized. Pause and resume work in the same file.
+4. Click **Stop recording** to save. **VR** restores your VR source and video settings. VRCapture starts in VR mode every time. It never remembers which desktop window or display to capture.
+
+For display capture, VRCapture asks Windows to exclude the recorder and its detached preview. Check the strip under the preview. If it warns about mirror feedback, minimize VRCapture. Other windows and notifications can still appear.
+
+Desktop starts at 4K60 with hardware AV1. **Auto** targets 16 Mbps at that size, about 7.3 GB an hour with mixed audio or 7.4 GB with separate tracks. Actual size varies. For fine text, use a 4K source or **Native source** for a smaller window. The full picture fits inside the output frame, with bars if needed. The output size stays fixed during resizing. Try HEVC or H.264 if your GPU or editor cannot use AV1.
+
 ## Choose your capture source
 
 Choose **Auto (recommended)** to detect the capture source when your game starts. New settings default to Auto; an upgrade preserves your previous manual choice, so select Auto once if needed. The choice is saved for future launches.
@@ -45,16 +56,16 @@ Use `--headless` for unattended OpenXR capture without a recorder window, previe
 1. Connect the headset. Refresh audio devices if needed, choose your microphone, and leave game output on Automatic unless you need a particular device.
 2. Start with H.264 / GPU, 1080p60 and Auto bitrate. Newer GPUs may support HEVC/AV1. An unsupported encoder produces an error; there is no silent software-encoding fallback.
 3. Choose your save folder. Final assembly temporarily needs room for both recording components and the finished video.
-4. Test the alarm and confirm you can hear it in your headset.
+4. Choose **Settings > Test alarm** and confirm you can hear it in your headset.
 5. Click **Arm recording**, wait for **ARMED**, then launch the game normally. Audio meters are live while armed.
 
 Recording starts when the game supplies supported VR images. Desktop launchers and splash screens before VR initialization are not captured. A preview is not proof that a take is recording: check the recording status and saved-time counter.
 
-You can leave VRCapture armed through a quiet launch. Beta.11 corrects game audio timing when playback resumes. If the microphone disconnects, the recorder retries that same input for up to eight seconds. Check the mic level when it reconnects. Four short beeps mean the mic stayed unavailable and the take stopped. Wait for saving to finish before rearming.
+You can leave VRCapture armed through a quiet launch. The game audio timeline continues when playback resumes. If the microphone disconnects, the recorder retries that same input for up to eight seconds. Check the mic level when it reconnects. Four short beeps mean the mic stayed unavailable and the take stopped. Wait for saving to finish before rearming.
 
 During a take, use **Pause** on the desktop or [wrist panel](wrist-panel.md) to leave an unwanted section out. **Resume** continues the same MP4, excluding the paused picture and sound from every audio track. The recording timer freezes while the preview and input meters stay live. Recording quality settings remain unchanged.
 
-Exit the game or use **Stop recording** to save, including while paused. Pause does not keep a take open after the game exits. Wait for saving to complete before closing the recorder. Open **Recordings** and inspect picture, voice, game sound, menus and duration. Repeat this short check when changing hardware, runtime or codec.
+Exit the game or use **Stop recording** to save, including while paused. Pause does not keep a take open after the game exits. Wait for saving to complete before closing the recorder. Click **Open folder** under Recordings and inspect picture, voice, game sound, menus and duration. Repeat this short check when changing hardware, runtime or codec.
 
 ## Presenter notes
 

@@ -36,15 +36,15 @@ After exiting normally, preserve the reports beside the MP4 and the OpenXR layer
 
 ## My voice is there but the game is silent
 
-Beta.11 fixes a timing bug that could drop game sound even when the correct playback device was selected. It could happen after waiting on a quiet output while armed, including with Virtual Desktop Audio. Update the entire package and keep your usual VR runtime.
+Beta.11 and later fix a timing bug that could drop game sound even when the correct playback device was selected. It could happen after waiting on a quiet output while armed, including with Virtual Desktop Audio. Update the entire package and keep your usual VR runtime.
 
-1. If you used Editing mode, listen to **1 Mix** and **3 Game**. Track 2 contains only your microphone.
+1. In Editing mode, select **2 Game** in your player. The first track contains only your microphone. Older three-track files have Game on track 3.
 2. In the `.mp4.capture.txt` file beside the video, check **Game audio device**. If the game played through another device, select that device under **Game output** and make a short new take. The recorder stays on one output throughout each take.
 3. If the device matches and game sound is still missing, keep the matching `.mp4.capture.txt` and `.mp4.txt` files. Include the version in `BUILD.txt`, the game and whether audio was already playing when you armed. Check for private paths and device names before sharing. The video itself is usually unnecessary.
 
 ## Voice missing, quiet or doubled
 
-Select the microphone for your current connection and confirm its armed meter responds when you speak. A Virtual Desktop microphone may still be listed while using Steam Link; its presence does not prove it is carrying your voice. Check routing and listen to a short take. Lower game volume if it masks speech. When editing separate streams, mute Mix. See [audio and editing](audio-and-editing.md).
+Select the microphone for your current connection and confirm its armed meter responds when you speak. A Virtual Desktop microphone may still be listed while using Steam Link; its presence does not prove it is carrying your voice. Check routing and listen to a short take. Lower game volume if it masks speech. See [audio and editing](audio-and-editing.md).
 
 If a mic disconnects, VRCapture retries that same input for up to eight seconds. Four short beeps mean recording stopped because the mic stayed unavailable. Let the take finish saving, then reconnect the mic or select another input on the wrist. A muted transmitter can still send silent samples, so check the level when you speak.
 
@@ -62,7 +62,7 @@ Select **Framing: Full view (keep hands visible)** to preserve the complete subm
 
 Headless mode has no audible alarms. Read the clip result JSON, session status and process exit code instead; see [headless troubleshooting](headless.md#troubleshooting).
 
-Warnings stay silent during recording so VRCapture's tones cannot enter your footage or microphone. Check the desktop or enable the wrist panel in Settings before recording. A long loading screen can trigger the source-stale warning; 15 seconds without game sound triggers the game-audio warning. Warnings and fatal errors are displayed separately. Test/arming tones remain audible before capture; fatal alarms can sound after capture stops. **Silence alarm** acknowledges the sound; it does not repair the underlying problem. The saved-time counter is more useful than a moving preview for checking progress.
+Warnings stay silent during recording so VRCapture's tones cannot enter your footage or microphone. Check the desktop or enable the wrist panel in Settings before recording. A long loading screen can trigger the source-stale warning; 15 seconds without game sound triggers the game-audio warning. Warnings and fatal errors are displayed separately. Test/arming tones remain audible before capture; fatal alarms can sound after capture stops. Use **Settings > Test alarm** before arming. **Silence alarm** appears beside a failure and acknowledges the sound. It does not repair the underlying problem. The saved-time counter is more useful than a moving preview for checking progress.
 
 ## Saving takes time, or a take was interrupted
 
